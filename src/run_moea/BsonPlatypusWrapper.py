@@ -5,6 +5,9 @@ import random
 import datetime
 import platypus
 
+import run_pywr.custom_recorders
+import run_pywr.custom_parameters
+
 import numpy as np
 import pandas as pd
 
@@ -14,6 +17,10 @@ from bson import Binary, Code
 from bson.json_util import dumps
 from pywr.optimisation.platypus import PlatypusWrapper
 from pywr.optimisation import BaseOptimisationWrapper
+
+import warnings
+warnings.filterwarnings("ignore", category=FutureWarning, message=r".*Resampling with a PeriodIndex.*")
+warnings.filterwarnings("ignore", category=FutureWarning, message=r".*'M' is deprecated.*")
 
 import logging
 logger = logging.getLogger(__name__)
